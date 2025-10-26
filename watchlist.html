@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Watchlist – Chills Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>📌 My Watchlist</h1>
+    <button onclick="window.location.href='index.html'">Back to Home</button>
+  </header>
+  <main id="watchlist-container"></main>
+  <script>
+    const user_id = localStorage.getItem('user_id') || 1;
+
+    fetch(`get_watchlist.php?user_id=${user_id}`)
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById('watchlist-container');
+        if (data.length === 0) {
+          container.innerHTML = '<p>No movies saved yet.</p>';
+        } else {
+          data.forEach(movie => {
+            const card = document.createElement('div');
+            card.className = 'movie-card';
+            card.innerHTML = `
+              <img src="${movie.poster_url}" />
+              <h3>${movie.title}</h3>
+              <p>${movie.year}</p>
+              <button onclick="removeFromWatchlist('${movie.imdb_id}')">❌ Remove</button>
+            `;
+            container.appendChild(card);
+          });
+        }
+      });
+
+    function removeFromWatchlist(imdbID) {
+      fetch('remove_from_watchlist.php', {
+        method: 'POST',
+        body: JSON.stringify({ imdb_id: imdbID, user_id })
+      }).then(() => location.reload());
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+/* === Base Reset === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: #0a0a0a;
+  color: #e0e0e0;
+  overflow-x: hidden;
+}
+
+/* === Hero Banner === */
+.hero-banner {
+  background-image: url('assets/header-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 80px 20px;
+  position: relative;
+  box-shadow: 0 0 20px rgba(0,255,255,0.2);
+  min-height: 400px;
+  animation: zoomBg 20s ease-in-out infinite alternate;
+}
+
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+
+.hero-banner header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.hero-banner h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  color: #00ffe0;
+  text-shadow: 0 0 20px #00ffe0;
+  margin-bottom: 20px;
+}
+
+/* === Search Input === */
+input[type="text"] {
+  padding: 12px;
+  width: 60%;
+  border-radius: 8px;
+  border: none;
+  background: rgba(20, 20, 20, 0.8);
+  color: #eee;
+  box-shadow: 0 0 10px #00ffe0;
+  font-size: 16px;
+}
+
+/* === Buttons === */
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #00ffe0;
+  color: #111;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #00ccaa;
+  box-shadow: 0 0 15px #00ffe0;
+}
+
+/* === Category Buttons === */
+#categories {
+  margin-top: 20px;
+}
+
+#categories button {
+  margin: 5px;
+  padding: 10px 18px;
+  font-size: 16px;
+  background: rgba(0,255,255,0.1);
+  border: 1px solid #00ffe0;
+  color: #00ffe0;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+#categories button:hover {
+  background: #00ffe0;
+  color: #111;
+  box-shadow: 0 0 10px #00ffe0;
+}
+
+/* === Movie Cards === */
+main {
+  padding: 40px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.movie-card {
+  background: rgba(30, 30, 30, 0.85);
+  padding: 20px;
+  width: 320px;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(0,255,255,0.2);
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(0,255,255,0.2);
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.movie-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 40px rgba(0,255,255,0.4);
+}
+
+.movie-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 0 15px rgba(0,255,255,0.3);
+}
+
+.movie-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+  color: #00ffe0;
+}
+
+.movie-card p {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  color: #ccc;
+}
+
+textarea {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 8px;
+  padding: 10px;
+  background: #111;
+  color: #eee;
+  border: 1px solid #444;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* === Footer === */
+footer {
+  padding: 25px;
+  background: linear-gradient(to right, #111, #1a1a1a);
+  box-shadow: 0 -2px 10px rgba(0,255,255,0.1);
+  text-align: center;
+}
+
+/* === Auth Page === */
+.auth-page {
+  background-image: url('assets/header-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Rajdhani', sans-serif;
+  color: #eee;
+}
+
+.auth-container {
+  background: rgba(10, 10, 10, 0.85);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(0,255,255,0.2);
+  backdrop-filter: blur(12px);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  border: 1px solid rgba(0,255,255,0.2);
+}
+
+.auth-container h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #00ffe0;
+  text-shadow: 0 0 10px #00ffe0;
+}
+
+.auth-container input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(20, 20, 20, 0.9);
+  color: #eee;
+  font-size: 16px;
+  box-shadow: 0 0 10px #00ffe0;
+}
+
+.auth-container button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: none;
+  background: #00ffe0;
+  color: #111;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.auth-container button:hover {
+  background: #00ccaa;
+  box-shadow: 0 0 15px #00ffe0;
+}
+
+.signup-link {
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+
+.signup-link a {
+  color: #00ffe0;
+  text-decoration: none;
+}
+
+.signup-link

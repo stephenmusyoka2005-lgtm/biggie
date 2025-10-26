@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chills Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="hero">
+    <video autoplay muted loop id="hero-video">
+      <source src="assets/trailer.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay">
+      <h1>🎬 Chills Hub</h1>
+      <input type="text" id="search" placeholder="Search for a movie..." />
+      <button onclick="searchMovie()">Search</button>
+      <div id="categories">
+        <button onclick="searchCategory('action')">🔫 Action</button>
+        <button onclick="searchCategory('sci-fi')">👽 Sci-Fi</button>
+        <button onclick="searchCategory('thriller')">🧠 Thriller</button>
+        <button onclick="searchCategory('horror')">💀 Horror</button>
+        <button onclick="searchCategory('crime')">🕵️ Crime</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="movie-container"></main>
+
+  <footer>
+    <button onclick="window.location.href='watchlist.html'">📌 Watchlist</button>
+    <button onclick="logout()">Logout</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
